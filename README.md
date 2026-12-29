@@ -1,6 +1,7 @@
 # Renderer
 
 A small OpenGL 4.2 renderer in C++20, built around a simple Entity-Component-System (ECS) architecture. It renders a walled, textured scene with a cubemap skybox, static models and a frame-by-frame animated character, viewed through a first-person camera.
+Based on GetIntoGameDev's OpenGL tutorials : https://www.youtube.com/watch?v=4m9RHfdUU_M&list=PLn3eTxaOtL2PHxN8EHf-ktAcN-sGETKfw
 
 ## Features
 
@@ -78,11 +79,4 @@ dependencies/              Vendored headers (GLFW, glad, KHR, GLM)
 
 `src/LinearAlgebra.*` is left over from an earlier, pre-ECS version of the project and is not used.
 
-## Adding an object
 
-1. Add a value to `ObjectType` in `src/config.h`.
-2. Load its mesh and texture in `RenderSystem::build_models()` (`src/systems/render_system.cpp`), recording its offset and element count.
-3. Add a `make_*` method to `Factory` that allocates an entity and inserts its transform, render (and optionally physics/animation) components.
-4. Call it from `main.cpp`.
-
-Load any new asset with the `PROJECT_ROOT "/path/to/asset"` pattern.
