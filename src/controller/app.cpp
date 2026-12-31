@@ -44,7 +44,7 @@ void App::set_up_glfw() {
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);
 	
-	window = glfwCreateWindow(1920, 1080, "Hello Window!", NULL, NULL);//640, 480
+	window = glfwCreateWindow(windowWidth, windowHeight, "Hello Window!", NULL, NULL);
 	glfwMakeContextCurrent(window);
 	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
 
@@ -72,7 +72,11 @@ void App::set_up_opengl() {
     shaders.push_back(make_shader(PROJECT_ROOT "/src/shaders/geometry.vert",PROJECT_ROOT "/src/shaders/main.frag"));
     shaders.push_back(make_shader(PROJECT_ROOT "/src/shaders/main.vert",PROJECT_ROOT "/src/shaders/main.frag"));
 		
-	glm::mat4 projection = glm::perspective(45.0f, 640.0f / 480.0f, 0.1f, 50.0f);
+	glm::mat4 projection = glm::perspective(
+		glm::radians(60.0f),//FOV
+		float(windowWidth / windowHeight),//aspect ratio
+		0.1f,//near plane
+		50.0f);//far plane
     for (unsigned int& shader : shaders){
 
 		glUseProgram(shader);

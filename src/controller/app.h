@@ -24,6 +24,9 @@ public:
     void set_up_opengl();
     void make_systems();
 
+    int windowWidth = 1920; 
+    int windowHeight = 1080; 
+
     //Components
     
     ComponentSet<AnimationComponent> animComponents;
@@ -38,6 +41,7 @@ private:
     void handle_frame_timing(); 
 
     GLFWwindow* window;
+    
 
     std::vector< unsigned int> shaders;
 
